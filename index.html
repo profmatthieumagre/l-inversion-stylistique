@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Inversion Stylistique — CPGE Anglais</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#f5f2eb;--bg2:#edeae0;--ink:#1a1814;--ink2:#4a4640;--ink3:#8a8480;
+    --accent:#c8411a;--accent2:#e8631e;--gold:#b8890a;--green:#2a7a4a;
+    --blue:#1a4a8a;--purple:#6a3a8a;--teal:#1a7a6a;--orange:#c87010;
+    --card:#faf8f4;--border:#d8d4ca;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.65}
+
+  nav{background:var(--ink);padding:0 2rem;display:flex;align-items:center;gap:2rem;height:52px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+  nav .logo{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--accent2);white-space:nowrap}
+  nav .nav-links{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+  nav .nav-links::-webkit-scrollbar{display:none}
+  nav a.nav-link{color:#c8c4bc;text-decoration:none;font-size:.78rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:0 .9rem;height:52px;display:flex;align-items:center;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap}
+  nav a.nav-link:hover{color:#fff;border-bottom-color:var(--accent2)}
+  nav a.nav-link.active{color:var(--accent2);border-bottom-color:var(--accent2)}
+
+  .hero{background:var(--ink);color:#f5f2eb;padding:4rem 2rem 3rem;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(200,65,26,.04) 40px,rgba(200,65,26,.04) 41px)}
+  .hero h1{font-family:'DM Serif Display',serif;font-size:clamp(2rem,5vw,3.2rem);margin-bottom:.5rem;position:relative}
+  .hero h1 em{font-style:italic;color:var(--accent2)}
+  .hero .quote{font-family:'DM Serif Display',serif;font-size:1.15rem;color:#888480;font-style:italic;margin-bottom:1rem;position:relative}
+  .hero p{max-width:640px;margin:0 auto;color:#a8a49c;font-size:.95rem;position:relative}
+  .hero .tag{display:inline-block;background:var(--accent);color:#fff;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .7rem;border-radius:2px;margin-bottom:.8rem;position:relative}
+
+  .progress-bar{background:var(--bg2);padding:1rem 2rem;display:flex;align-items:center;gap:1rem;border-bottom:1px solid var(--border);font-size:.8rem;color:var(--ink3)}
+  .progress-track{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+  .progress-fill{height:100%;background:var(--accent);border-radius:3px;transition:width .5s ease;width:0%}
+  .progress-label{font-weight:600;color:var(--accent);min-width:3rem;text-align:right}
+
+  .container{max-width:900px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
+
+  .module-tabs{display:flex;gap:.5rem;margin-bottom:2rem;flex-wrap:wrap}
+  .module-tab{padding:.5rem 1.1rem;border:2px solid var(--border);background:var(--card);border-radius:4px;font-size:.81rem;font-weight:600;cursor:pointer;color:var(--ink2);transition:all .2s}
+  .module-tab:hover{border-color:var(--accent);color:var(--accent)}
+  .module-tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .module-panel{display:none}
+  .module-panel.active{display:block;animation:fadeIn .3s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+  .section-header{margin-bottom:1.5rem}
+  .section-header .eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.3rem}
+  .section-header h2{font-family:'DM Serif Display',serif;font-size:1.8rem;line-height:1.2}
+  .section-header p{color:var(--ink2);margin-top:.5rem;font-size:.93rem}
+
+  .explain-card{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:6px;padding:1.4rem 1.6rem;margin-bottom:1.2rem}
+  .explain-card.blue{border-left-color:var(--blue)}
+  .explain-card.green{border-left-color:var(--green)}
+  .explain-card.purple{border-left-color:var(--purple)}
+  .explain-card.orange{border-left-color:var(--orange)}
+  .explain-card.teal{border-left-color:var(--teal)}
+  .explain-card h3{font-family:'DM Serif Display',serif;font-size:1.15rem;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
+  .num{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;font-family:'DM Sans',sans-serif;font-weight:700;flex-shrink:0;color:#fff}
+  .num.red{background:var(--accent)}.num.blue{background:var(--blue)}.num.green{background:var(--green)}.num.purple{background:var(--purple)}.num.teal{background:var(--teal)}.num.orange{background:var(--orange)}
+  .explain-card p{color:var(--ink2);font-size:.92rem;margin-top:.4rem}
+  .explain-card .ex{margin-top:.8rem;font-size:.91rem;color:var(--ink2);line-height:1.95}
+  .explain-card .ex em{color:var(--ink3);font-style:italic}
+  .explain-card .ex strong{color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:.87rem}
+
+  /* TRANSFORMATION VISUELLE: normal → inversion */
+  .inv-card{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:1rem}
+  .inv-normal{background:#eef4ff;padding:.75rem 1rem;font-size:.88rem;font-style:italic;color:#1a2a5a;border-bottom:1px dashed var(--border);display:flex;gap:.6rem;align-items:baseline}
+  .inv-normal .tag-n{font-size:.64rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);flex-shrink:0;margin-top:.1rem}
+  .inv-arrow{background:var(--bg2);padding:.25rem 1rem;font-size:.75rem;color:var(--ink3);border-bottom:1px solid var(--border);display:flex;gap:.4rem;flex-wrap:wrap}
+  .inv-arrow .ch{background:var(--accent);color:#fff;font-size:.65rem;font-weight:600;padding:.1rem .4rem;border-radius:3px}
+  .inv-result{background:#fff5f0;padding:.75rem 1rem;font-size:.88rem;font-style:italic;color:#5a1810;display:flex;gap:.6rem;align-items:baseline}
+  .inv-result .tag-i{font-size:.64rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);flex-shrink:0;margin-top:.1rem}
+
+  /* BIG TRIGGERS TABLE */
+  .triggers-table{width:100%;border-collapse:collapse;margin:1.2rem 0 1.8rem;font-size:.83rem}
+  .triggers-table th{padding:.7rem 1rem;text-align:left;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .triggers-table th:nth-child(1){background:var(--blue);color:#fff;width:22%}
+  .triggers-table th:nth-child(2){background:var(--ink3);color:#fff;width:20%}
+  .triggers-table th:nth-child(3){background:var(--accent);color:#fff;width:28%}
+  .triggers-table th:nth-child(4){background:var(--green);color:#fff;width:30%}
+  .triggers-table td{padding:.8rem 1rem;border-bottom:1px solid var(--border);vertical-align:middle}
+  .triggers-table tr:last-child td{border-bottom:none}
+  .triggers-table td:nth-child(1){background:#eef4ff;font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--blue);font-weight:600}
+  .triggers-table td:nth-child(2){background:var(--bg2);font-size:.82rem;color:var(--ink2)}
+  .triggers-table td:nth-child(3){background:#fff5f0;font-style:italic;color:var(--accent);font-size:.83rem}
+  .triggers-table td:nth-child(4){background:#f0fff8;font-style:italic;color:var(--green);font-size:.83rem}
+
+  .tip-box{background:#fffbf0;border:1px solid #e8d080;border-left:4px solid var(--gold);border-radius:6px;padding:1rem 1.3rem;margin:1rem 0 1.5rem;font-size:.88rem;color:#5a4a10;display:flex;gap:.7rem;align-items:flex-start}
+  .warn-box{background:#fff5f0;border:1px solid #f0b090;border-left:4px solid var(--accent);border-radius:6px;padding:1rem 1.3rem;margin:1rem 0 1.5rem;font-size:.88rem;color:#5a2010;display:flex;gap:.7rem}
+  .tip-icon{font-size:1.1rem;flex-shrink:0;margin-top:.1rem}
+
+  h3.synth-title{font-family:'DM Serif Display',serif;font-size:1.2rem;margin:1.5rem 0 .8rem;color:var(--blue)}
+
+  .synth-table{width:100%;border-collapse:collapse;margin:1rem 0 2rem;font-size:.84rem}
+  .synth-table th{background:var(--blue);color:#fff;padding:.65rem 1rem;text-align:left;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+  .synth-table td{padding:.75rem 1rem;border-bottom:1px solid var(--border);background:var(--card);vertical-align:middle}
+  .synth-table tr:last-child td{border-bottom:none}
+  .synth-table .ftag{font-family:'JetBrains Mono',monospace;font-size:.76rem;background:var(--bg2);color:var(--blue);font-weight:600;padding:.15rem .5rem;border-radius:3px;white-space:nowrap}
+  .synth-table em{color:var(--ink3);font-style:italic;font-size:.82rem}
+
+  .exercise-block{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:2rem}
+  .exercise-header{background:var(--bg2);border-bottom:1px solid var(--border);padding:.9rem 1.4rem;display:flex;align-items:center;gap:.8rem}
+  .exercise-header .step-badge{background:var(--ink);color:#f5f2eb;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .65rem;border-radius:3px}
+  .exercise-header h4{font-size:.9rem;font-weight:600}
+  .exercise-body{padding:1.4rem}
+
+  .quiz-item{margin-bottom:1.4rem;padding-bottom:1.4rem;border-bottom:1px solid var(--border)}
+  .quiz-item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+  .quiz-item .q-num{font-size:.72rem;font-weight:700;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin-bottom:.3rem}
+  .quiz-item .q-text{font-size:.92rem;color:var(--ink);margin-bottom:.5rem;line-height:1.5}
+  .quiz-item .q-hint{font-size:.78rem;color:var(--ink3);font-style:italic;margin-bottom:.6rem}
+
+  .mcq-options{display:flex;flex-direction:column;gap:.4rem;margin-bottom:.5rem}
+  .mcq-opt{display:flex;align-items:center;gap:.6rem;padding:.5rem .9rem;border:2px solid var(--border);border-radius:4px;cursor:pointer;transition:all .2s;font-size:.88rem;color:var(--ink2);background:var(--bg)}
+  .mcq-opt:hover{border-color:var(--accent);color:var(--ink);background:#fff}
+  .mcq-opt.selected{border-color:var(--accent);background:#fff5f2;color:var(--accent)}
+  .mcq-opt.correct{border-color:var(--green);background:#f0fff4;color:var(--green)}
+  .mcq-opt.incorrect{border-color:#c0392b;background:#fff5f5;color:#c0392b}
+
+  .blank-input{font-family:'JetBrains Mono',monospace;font-size:.88rem;border:2px solid var(--border);background:var(--bg);border-radius:4px;padding:.3rem .6rem;min-width:280px;color:var(--ink);outline:none;transition:border-color .2s}
+  .blank-input:focus{border-color:var(--accent)}
+  .blank-input.correct{border-color:var(--green);background:#f0fff4}
+  .blank-input.incorrect{border-color:#c0392b;background:#fff5f5}
+
+  .theme-input{width:100%;border:2px solid var(--border);border-radius:4px;padding:.6rem .8rem;font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--ink);background:var(--bg);resize:vertical;min-height:56px;outline:none;transition:border-color .2s;line-height:1.5}
+  .theme-input:focus{border-color:var(--accent)}
+
+  .feedback{margin-top:.5rem;font-size:.82rem;padding:.4rem .8rem;border-radius:4px;display:none}
+  .feedback.show{display:block}
+  .feedback.ok{background:#f0fff4;color:#2a7a4a;border-left:3px solid var(--green)}
+  .feedback.ko{background:#fff5f5;color:#c0392b;border-left:3px solid #c0392b}
+  .feedback .al{font-weight:600}
+
+  .btn{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1.3rem;border-radius:4px;font-size:.84rem;font-weight:600;cursor:pointer;border:none;transition:all .2s}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent2)}
+  .btn-ghost{background:transparent;border:2px solid var(--border);color:var(--ink2)}
+  .btn-ghost:hover{border-color:var(--ink2);color:var(--ink)}
+  .btn-group{display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap}
+
+  .score-block{text-align:center;padding:1.5rem;border-top:1px solid var(--border);display:none}
+  .score-block.show{display:block}
+  .score-number{font-family:'DM Serif Display',serif;font-size:3rem;color:var(--accent);line-height:1}
+  .score-label{font-size:.85rem;color:var(--ink3);margin-top:.3rem}
+  .score-msg{font-size:.92rem;font-weight:600;margin-top:.5rem}
+
+  .divider{border:none;border-top:2px solid var(--border);margin:2.5rem 0}
+  .module-nav{display:flex;justify-content:space-between;margin-top:2.5rem;gap:1rem}
+
+  @media(max-width:600px){
+    .container{padding:1.5rem 1rem 3rem}.hero{padding:2.5rem 1.2rem 2rem}
+    .triggers-table{font-size:.74rem}.triggers-table td,.triggers-table th{padding:.55rem .5rem}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">CPGE Anglais</div>
+  <div class="nav-links">
+    <a href="#" class="nav-link active" onclick="showMod('principe',this)">Le principe</a>
+    <a href="#" class="nav-link" onclick="showMod('negatifs',this)">Adverbes négatifs</a>
+    <a href="#" class="nav-link" onclick="showMod('autres',this)">Autres déclencheurs</a>
+    <a href="#" class="nav-link" onclick="showMod('pratique',this)">Pratique</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="tag">Syntaxe & Structure</div>
+  <div class="quote">"Never have I seen such courage."</div>
+  <h1>L'<em>Inversion</em> Stylistique</h1>
+  <p>Une structure de registre soutenu qui place l'élément fort en tête de phrase. L'effet est immédiat : emphase, solennité, impact. Indispensable à l'écrit académique et à l'essai.</p>
+</div>
+
+<div class="progress-bar">
+  <span>Progression globale</span>
+  <div class="progress-track"><div class="progress-fill" id="globalProgress"></div></div>
+  <span class="progress-label" id="progressLabel">0%</span>
+</div>
+
+<div class="container">
+
+  <div class="module-tabs">
+    <button class="module-tab active" onclick="showMod('principe',this)">① Le principe</button>
+    <button class="module-tab" onclick="showMod('negatifs',this)">② Adverbes négatifs</button>
+    <button class="module-tab" onclick="showMod('autres',this)">③ Autres déclencheurs</button>
+    <button class="module-tab" onclick="showMod('pratique',this)">④ Pratique</button>
+  </div>
+
+  <!-- ═══ MODULE 1 — LE PRINCIPE ═══════════════════════════════ -->
+  <div id="mod-principe" class="module-panel active">
+    <div class="section-header">
+      <div class="eyebrow">Module 1 — La mécanique</div>
+      <h2>Pourquoi inverser ? Comment inverser ?</h2>
+      <p>L'inversion stylistique consiste à placer un élément fort en tête de phrase, puis à inverser le sujet et l'auxiliaire. Le résultat : emphase maximale sur l'élément mis en avant.</p>
+    </div>
+
+    <div class="explain-card">
+      <h3><span class="num red">!</span> Pourquoi on s'en sert</h3>
+      <p>En anglais standard, l'ordre est Sujet + Verbe + Complément. L'inversion stylistique <em>brise</em> cet ordre pour produire un effet rhétorique fort : insistance, surprise, solennité. C'est une marque de registre soutenu — essays, discours, textes littéraires.</p>
+      <div class="ex">
+        Ordre normal : <em>I have never seen such bravery.</em> → factuel, neutre<br>
+        Inversion : <em><strong>Never have I seen</strong> such bravery.</em> → dramatique, mémorable
+      </div>
+    </div>
+
+    <div class="explain-card blue">
+      <h3><span class="num blue">1</span> La mécanique en 3 étapes</h3>
+      <div class="ex">
+        <strong>Étape 1 :</strong> Identifier l'élément déclencheur (adverbe négatif, expression conditionnelle, etc.) et le placer en tête.<br>
+        <strong>Étape 2 :</strong> Inverser l'auxiliaire et le sujet — comme dans une question.<br>
+        <strong>Étape 3 :</strong> Le reste de la phrase suit dans l'ordre normal.
+      </div>
+    </div>
+
+    <div class="inv-card">
+      <div class="inv-normal"><span class="tag-n">Normal</span>I have never seen such a dedicated team.</div>
+      <div class="inv-arrow">→ Déclencheur en tête : NEVER | Inversion : <span class="ch">have I</span> (comme une question)</div>
+      <div class="inv-result"><span class="tag-i">Inversion</span>Never have I seen such a dedicated team.</div>
+    </div>
+
+    <div class="inv-card">
+      <div class="inv-normal"><span class="tag-n">Normal</span>She had rarely encountered such resistance.</div>
+      <div class="inv-arrow">→ Déclencheur en tête : RARELY | Inversion : <span class="ch">had she</span></div>
+      <div class="inv-result"><span class="tag-i">Inversion</span>Rarely had she encountered such resistance.</div>
+    </div>
+
+    <div class="inv-card">
+      <div class="inv-normal"><span class="tag-n">Normal</span>They not only ignored the problem, but also made it worse.</div>
+      <div class="inv-arrow">→ Déclencheur en tête : NOT ONLY | Inversion : <span class="ch">did they</span></div>
+      <div class="inv-result"><span class="tag-i">Inversion</span>Not only did they ignore the problem, but they also made it worse.</div>
+    </div>
+
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <div><strong>L'inversion fonctionne comme une question :</strong> on utilise le même auxiliaire qu'on utiliserait pour former une question à partir de la phrase normale.<br><br>
+      <em>She has never done this.</em> → Question : <em>Has she done this?</em> → Inversion : <em>Never has she done this.</em><br><br>
+      Si la phrase normale n'a pas d'auxiliaire (présent simple, prétérit simple), on utilise <strong>DO / DOES / DID</strong>.</div>
+    </div>
+
+    <div class="warn-box">
+      <span class="tip-icon">⚠️</span>
+      <div><strong>Registre soutenu uniquement.</strong> L'inversion stylistique est une structure formelle. Elle est attendue et appréciée dans les essais de concours, les introductions et conclusions d'articles académiques, les discours. Elle sonne faux ou affecté à l'oral informel.</div>
+    </div>
+
+    <hr class="divider">
+    <div class="section-header"><div class="eyebrow">Exercices · Module 1</div><h2>Let's practise!</h2></div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Formation</span><h4>Le principe — identifier la structure correcte</h4></div>
+      <div class="exercise-body">
+        <div id="ex-principe-formation"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkFormation('principe')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetFormation('principe')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-principe-formation"></div>
+      </div>
+    </div>
+
+    <div class="module-nav">
+      <span></span>
+      <button class="btn btn-primary" onclick="showMod('negatifs',document.querySelectorAll('.module-tab')[1])">Suivant : Adverbes négatifs →</button>
+    </div>
+  </div>
+
+  <!-- ═══ MODULE 2 — ADVERBES NÉGATIFS ════════════════════════ -->
+  <div id="mod-negatifs" class="module-panel">
+    <div class="section-header">
+      <div class="eyebrow">Module 2 — La catégorie principale</div>
+      <h2>Les adverbes et expressions négatifs</h2>
+      <p>Ce sont les déclencheurs les plus fréquents de l'inversion. Ils expriment une négation ou une restriction, et en les plaçant en tête, on accentue le caractère exceptionnel de la situation.</p>
+    </div>
+
+    <div class="explain-card">
+      <h3><span class="num red">!</span> La règle</h3>
+      <p>Quand un adverbe ou une expression à sens négatif ou restrictif est placé en tête de phrase, le sujet et l'auxiliaire s'inversent obligatoirement.</p>
+    </div>
+
+    <table class="triggers-table">
+      <tr><th>Déclencheur</th><th>Sens</th><th>Phrase normale</th><th>Inversion</th></tr>
+      <tr>
+        <td>NEVER</td><td>Jamais</td>
+        <td><em>I have never seen such courage.</em></td>
+        <td><em>Never have I seen such courage.</em></td>
+      </tr>
+      <tr>
+        <td>RARELY / SELDOM</td><td>Rarement</td>
+        <td><em>She rarely shows weakness.</em></td>
+        <td><em>Rarely does she show weakness.</em></td>
+      </tr>
+      <tr>
+        <td>HARDLY / SCARCELY</td><td>À peine</td>
+        <td><em>He had hardly arrived when trouble began.</em></td>
+        <td><em>Hardly had he arrived when trouble began.</em></td>
+      </tr>
+      <tr>
+        <td>BARELY</td><td>À peine</td>
+        <td><em>We had barely started when it began to rain.</em></td>
+        <td><em>Barely had we started when it began to rain.</em></td>
+      </tr>
+      <tr>
+        <td>NO SOONER…THAN</td><td>À peine…que</td>
+        <td><em>He had no sooner left than she arrived.</em></td>
+        <td><em>No sooner had he left than she arrived.</em></td>
+      </tr>
+      <tr>
+        <td>NOT ONLY…BUT ALSO</td><td>Non seulement…mais aussi</td>
+        <td><em>They not only ignored it but made it worse.</em></td>
+        <td><em>Not only did they ignore it, but they also made it worse.</em></td>
+      </tr>
+      <tr>
+        <td>AT NO TIME</td><td>À aucun moment</td>
+        <td><em>She at no time revealed the secret.</em></td>
+        <td><em>At no time did she reveal the secret.</em></td>
+      </tr>
+      <tr>
+        <td>NOT UNTIL / NOT TILL</td><td>Ce n'est que…que</td>
+        <td><em>He did not understand until he read it twice.</em></td>
+        <td><em>Not until he read it twice did he understand.</em></td>
+      </tr>
+      <tr>
+        <td>LITTLE</td><td>Peu, guère (sens négatif)</td>
+        <td><em>She little knew what awaited her.</em></td>
+        <td><em>Little did she know what awaited her.</em></td>
+      </tr>
+      <tr>
+        <td>IN NO WAY / ON NO ACCOUNT</td><td>En aucune façon / façon</td>
+        <td><em>We should in no way accept this.</em></td>
+        <td><em>In no way should we accept this.</em></td>
+      </tr>
+      <tr>
+        <td>UNDER NO CIRCUMSTANCES</td><td>En aucune circonstance</td>
+        <td><em>You should under no circumstances give up.</em></td>
+        <td><em>Under no circumstances should you give up.</em></td>
+      </tr>
+    </table>
+
+    <div class="explain-card blue">
+      <h3><span class="num blue">1</span> HARDLY / SCARCELY / NO SOONER — attention au temps</h3>
+      <p>Ces expressions introduisent deux actions dans le passé : la première est au <strong>pluperfect</strong>, la seconde est au <strong>prétérit</strong>. La structure complète est : <em>Hardly / Scarcely + had + sujet + pp… when + prétérit.</em></p>
+      <div class="ex">
+        <em>Hardly <strong>had</strong> he arrived <strong>when</strong> the phone rang.</em><br>
+        <em>Scarcely <strong>had</strong> she finished speaking <strong>when</strong> the audience erupted.</em><br>
+        <em>No sooner <strong>had</strong> they left <strong>than</strong> disaster struck.</em> (NO SOONER → THAN)
+      </div>
+    </div>
+
+    <div class="explain-card green">
+      <h3><span class="num green">2</span> NOT ONLY…BUT ALSO — attention à la deuxième proposition</h3>
+      <p>L'inversion ne porte que sur la première proposition (NOT ONLY). La deuxième (BUT ALSO) garde l'ordre normal.</p>
+      <div class="ex">
+        <em>Not only <strong>did</strong> the government fail to act, but it also <strong>worsened</strong> the situation.</em><br>
+        <em>Not only <strong>has</strong> inequality increased, but social mobility <strong>has</strong> also declined.</em>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <div><strong>LITTLE DID + KNOW — une expression figée très utile :</strong><br>
+      <em>Little did he know (that) his decision would change everything.</em><br>
+      → Il ignorait que sa décision allait tout changer.<br><br>
+      Cette construction est très fréquente dans les introductions d'essais et les analyses de textes narratifs.</div>
+    </div>
+
+    <hr class="divider">
+    <div class="section-header"><div class="eyebrow">Exercices · Module 2</div><h2>Let's practise!</h2></div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Formation</span><h4>Adverbes négatifs — identifier la structure correcte</h4></div>
+      <div class="exercise-body">
+        <div id="ex-negatifs-formation"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkFormation('negatifs')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetFormation('negatifs')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-negatifs-formation"></div>
+      </div>
+    </div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Application</span><h4>Transformer en inversion stylistique</h4></div>
+      <div class="exercise-body">
+        <div id="ex-negatifs-appli"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkAppli('negatifs')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetAppli('negatifs')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-negatifs-appli"></div>
+      </div>
+    </div>
+
+    <div class="module-nav">
+      <button class="btn btn-ghost" onclick="showMod('principe',document.querySelectorAll('.module-tab')[0])">← Le principe</button>
+      <button class="btn btn-primary" onclick="showMod('autres',document.querySelectorAll('.module-tab')[2])">Suivant : Autres déclencheurs →</button>
+    </div>
+  </div>
+
+  <!-- ═══ MODULE 3 — AUTRES DÉCLENCHEURS ══════════════════════ -->
+  <div id="mod-autres" class="module-panel">
+    <div class="section-header">
+      <div class="eyebrow">Module 3 — Au-delà des adverbes négatifs</div>
+      <h2>Les autres déclencheurs</h2>
+      <p>L'inversion ne se limite pas aux adverbes négatifs. D'autres structures déclenchent aussi l'inversion : les conditionnelles formelles, SO…THAT, les verbes de position.</p>
+    </div>
+
+    <div class="explain-card purple">
+      <h3><span class="num purple">1</span> Les conditionnelles sans IF — inversion formelle</h3>
+      <p>On peut supprimer IF et inverser le sujet et l'auxiliaire pour former une conditionnelle soutenue. C'est une marque stylistique forte dans les essais et les textes formels.</p>
+      <div class="ex">
+        <strong>Type 2 (hypothétique présent) :</strong><br>
+        <em>If she were more careful…</em> → <em><strong>Were</strong> she more careful…</em><br><br>
+        <strong>Type 3 (irréel passé) :</strong><br>
+        <em>If he had arrived earlier…</em> → <em><strong>Had</strong> he arrived earlier…</em><br>
+        <em>If they had known the truth…</em> → <em><strong>Had</strong> they known the truth…</em><br><br>
+        <strong>Type 2 avec SHOULD (moins probable) :</strong><br>
+        <em>If you should need any help…</em> → <em><strong>Should</strong> you need any help…</em>
+      </div>
+    </div>
+
+    <div class="inv-card">
+      <div class="inv-normal"><span class="tag-n">Avec IF</span>If the government had invested earlier, the crisis could have been avoided.</div>
+      <div class="inv-arrow">→ Suppression de IF | Inversion : <span class="ch">Had the government</span></div>
+      <div class="inv-result"><span class="tag-i">Sans IF</span>Had the government invested earlier, the crisis could have been avoided.</div>
+    </div>
+
+    <div class="inv-card">
+      <div class="inv-normal"><span class="tag-n">Avec IF</span>If you should encounter any problems, please contact us.</div>
+      <div class="inv-arrow">→ Suppression de IF | Inversion : <span class="ch">Should you</span></div>
+      <div class="inv-result"><span class="tag-i">Sans IF</span>Should you encounter any problems, please contact us.</div>
+    </div>
+
+    <div class="explain-card orange">
+      <h3><span class="num orange">2</span> SO + adjectif/adverbe + THAT</h3>
+      <p>Quand on veut insister sur le degré d'une qualité ou d'une action, on place SO en tête et on inverse.</p>
+      <div class="ex">
+        <em>The situation was so serious that nobody dared speak.</em><br>
+        → <em><strong>So serious was</strong> the situation that nobody dared speak.</em><br><br>
+        <em>He spoke so eloquently that the audience was moved to tears.</em><br>
+        → <em><strong>So eloquently did</strong> he speak that the audience was moved to tears.</em>
+      </div>
+    </div>
+
+    <div class="explain-card teal">
+      <h3><span class="num teal">3</span> SUCH + nom + THAT</h3>
+      <p>Même idée, avec un nom au lieu d'un adjectif.</p>
+      <div class="ex">
+        <em>There was such chaos that nobody could work.</em><br>
+        → <em><strong>Such was</strong> the chaos that nobody could work.</em><br><br>
+        <em>The impact was such that it changed everything.</em><br>
+        → <em><strong>Such was</strong> the impact that it changed everything.</em>
+      </div>
+    </div>
+
+    <div class="explain-card green">
+      <h3><span class="num green">4</span> Verbes de position et de mouvement</h3>
+      <p>Avec des verbes comme COME, GO, LIE, STAND, SIT introduits par un adverbe ou un complément de lieu, l'inversion se fait sans auxiliaire.</p>
+      <div class="ex">
+        <em><strong>Here comes</strong> the bride.</em> → Voici la mariée qui arrive.<br>
+        <em><strong>There stood</strong> the enemy.</em> → Là se tenait l'ennemi.<br>
+        <em><strong>Down fell</strong> the curtain.</em> → Le rideau tomba.<br>
+        <em><strong>Away flew</strong> the bird.</em> → L'oiseau s'envola.
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <span class="tip-icon">💡</span>
+      <div><strong>La conditionnelle sans IF est très appréciée dans les essais de concours</strong> — elle signale un registre soutenu et une maîtrise de la syntaxe.<br><br>
+      <em>Had policymakers acted sooner, the consequences would have been less severe.</em><br>
+      <em>Were inequality to be addressed, social cohesion would improve significantly.</em><br>
+      <em>Should the government fail to act, public trust will erode further.</em></div>
+    </div>
+
+    <h3 class="synth-title">📋 Tableau de synthèse — Tous les déclencheurs</h3>
+    <table class="synth-table">
+      <tr><th>Déclencheur</th><th>Structure</th><th>Exemple</th></tr>
+      <tr><td>NEVER / RARELY / SELDOM</td><td><span class="ftag">Adv + Aux + S + V</span></td><td><em>Never have I seen such courage.</em></td></tr>
+      <tr><td>HARDLY / SCARCELY + WHEN</td><td><span class="ftag">Adv + had + S + pp… when</span></td><td><em>Hardly had he arrived when it started.</em></td></tr>
+      <tr><td>NO SOONER + THAN</td><td><span class="ftag">No sooner + had + S + pp… than</span></td><td><em>No sooner had she left than he called.</em></td></tr>
+      <tr><td>NOT ONLY + BUT ALSO</td><td><span class="ftag">Not only + Aux + S + V, but also…</span></td><td><em>Not only did they fail, but they also lied.</em></td></tr>
+      <tr><td>NOT UNTIL / AT NO TIME</td><td><span class="ftag">Expr + Aux + S + V</span></td><td><em>Not until then did I understand.</em></td></tr>
+      <tr><td>LITTLE (sens négatif)</td><td><span class="ftag">Little + Aux + S + V</span></td><td><em>Little did she know what awaited her.</em></td></tr>
+      <tr><td>UNDER NO CIRCUMSTANCES / IN NO WAY</td><td><span class="ftag">Expr + Aux + S + V</span></td><td><em>Under no circumstances should you give up.</em></td></tr>
+      <tr><td>Conditionnel sans IF (Type 2)</td><td><span class="ftag">Were + S + adj/V…</span></td><td><em>Were she more careful, this wouldn't happen.</em></td></tr>
+      <tr><td>Conditionnel sans IF (Type 3)</td><td><span class="ftag">Had + S + pp…</span></td><td><em>Had they known, they would have acted.</em></td></tr>
+      <tr><td>SHOULD (conditionnel)</td><td><span class="ftag">Should + S + V…</span></td><td><em>Should you need help, do not hesitate.</em></td></tr>
+      <tr><td>SO + adj/adv + THAT</td><td><span class="ftag">So + adj + Aux + S + that…</span></td><td><em>So serious was the situation that…</em></td></tr>
+      <tr><td>SUCH + nom + THAT</td><td><span class="ftag">Such + was/were + S + that…</span></td><td><em>Such was the impact that everything changed.</em></td></tr>
+    </table>
+
+    <hr class="divider">
+    <div class="section-header"><div class="eyebrow">Exercices · Module 3</div><h2>Let's practise!</h2></div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Formation</span><h4>Identifier la structure correcte</h4></div>
+      <div class="exercise-body">
+        <div id="ex-autres-formation"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkFormation('autres')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetFormation('autres')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-autres-formation"></div>
+      </div>
+    </div>
+
+    <div class="module-nav">
+      <button class="btn btn-ghost" onclick="showMod('negatifs',document.querySelectorAll('.module-tab')[1])">← Adverbes négatifs</button>
+      <button class="btn btn-primary" onclick="showMod('pratique',document.querySelectorAll('.module-tab')[3])">Suivant : Pratique →</button>
+    </div>
+  </div>
+
+  <!-- ═══ MODULE 4 — PRATIQUE ══════════════════════════════════ -->
+  <div id="mod-pratique" class="module-panel">
+    <div class="section-header">
+      <div class="eyebrow">Module 4 — Let's practise!</div>
+      <h2>Produire des inversions — sans filets</h2>
+      <p>Trois niveaux : transformer une phrase normale en inversion, compléter, puis thème grammatical.</p>
+    </div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Application</span><h4>Transformer en inversion stylistique</h4></div>
+      <div class="exercise-body">
+        <div id="ex-prat-appli"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkAppli('prat')">Vérifier</button>
+          <button class="btn btn-ghost" onclick="resetAppli('prat')">Recommencer</button>
+        </div>
+        <div class="score-block" id="score-prat-appli"></div>
+      </div>
+    </div>
+
+    <div class="exercise-block">
+      <div class="exercise-header"><span class="step-badge">Thème grammatical</span><h4>Traduire en utilisant une inversion stylistique</h4></div>
+      <div class="exercise-body">
+        <div id="ex-prat-theme"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="revealTheme('prat')">Voir les corrections</button>
+          <button class="btn btn-ghost" onclick="resetTheme('prat')">Recommencer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="module-nav">
+      <button class="btn btn-ghost" onclick="showMod('autres',document.querySelectorAll('.module-tab')[2])">← Autres déclencheurs</button>
+      <span></span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const DATA = {
+  principe: {
+    formation: [
+      {q:"L'inversion stylistique s'utilise dans quel registre ?",opts:["Oral familier","Tous les registres","Registre soutenu — essais, discours, textes formels","Uniquement dans les textes journalistiques"],ans:2},
+      {q:"Comment fonctionne mécaniquement l'inversion ?",opts:["On place le verbe en tête","On place l'élément fort en tête + inversion sujet/auxiliaire","On supprime le sujet","On répète le verbe"],ans:1},
+      {q:"Quelle est l'inversion correcte de : 'I have never seen such bravery.' ?",opts:["Never I have seen such bravery.","Never seen have I such bravery.","Never have I seen such bravery.","Never I seen such bravery."],ans:2},
+      {q:"Quelle est l'inversion correcte de : 'She rarely shows emotion.' ?",opts:["Rarely she shows emotion.","Rarely shows she emotion.","Rarely does she show emotion.","Rarely showed she emotion."],ans:2},
+      {q:"Pourquoi utilise-t-on DO/DOES/DID dans certaines inversions ?",opts:["Par erreur","Quand la phrase normale n'a pas d'auxiliaire (présent simple, prétérit simple)","Quand le sujet est pluriel","Pour rendre la phrase plus longue"],ans:1},
+      {q:"Inversion correcte de : 'He had hardly arrived when the phone rang.' ?",opts:["Hardly he had arrived when…","Hardly had he arrived when…","Hardly arrived had he when…","Hardly did he arrive when…"],ans:1},
+      {q:"L'inversion stylistique est-elle une erreur grammaticale ?",opts:["Oui, toujours","Non, c'est une structure grammaticalement correcte mais formelle","Oui, dans les essais","Non, mais seulement à l'oral"],ans:1},
+      {q:"Inversion correcte de : 'They not only ignored the problem but also made it worse.' ?",opts:["Not only they ignored the problem, but also made it worse.","Not only ignored they the problem, but they also made it worse.","Not only did they ignore the problem, but they also made it worse.","Not only they did ignore the problem, but also made it worse."],ans:2},
+    ]
+  },
+  negatifs: {
+    formation: [
+      {q:"NEVER + inversion : 'I have never witnessed such chaos.' →",opts:["Never I have witnessed such chaos.","Never have I witnessed such chaos.","Never witnessed have I such chaos.","Never did I have witnessed such chaos."],ans:1},
+      {q:"RARELY + inversion : 'She rarely admits she is wrong.' →",opts:["Rarely she admits she is wrong.","Rarely does she admit she is wrong.","Rarely did she admit she is wrong.","Rarely admits she she is wrong."],ans:1},
+      {q:"HARDLY + WHEN : 'He had hardly entered when it started raining.' →",opts:["Hardly he had entered when it started raining.","Hardly had he entered when it started raining.","Hardly entered he when it started raining.","Hardly did he enter when it started raining."],ans:1},
+      {q:"NO SOONER + THAN : 'She had no sooner sat down than the alarm went off.' →",opts:["No sooner she had sat down than the alarm went off.","No sooner had she sat down than the alarm went off.","No sooner sat she down when the alarm went off.","No sooner had she sat down when the alarm went off."],ans:1},
+      {q:"Dans 'Not only did they ignore it, but they also made it worse.' — l'inversion porte sur :",opts:["Les deux propositions","Uniquement la deuxième proposition (BUT ALSO)","Uniquement la première proposition (NOT ONLY)","Ni l'une ni l'autre"],ans:2},
+      {q:"LITTLE DID + KNOW : 'She little knew what awaited her.' →",opts:["Little knew she what awaited her.","Little did she know what awaited her.","Little she did know what awaited her.","Little has she known what awaited her."],ans:1},
+      {q:"UNDER NO CIRCUMSTANCES + inversion :  'You should under no circumstances give in.' →",opts:["Under no circumstances you should give in.","Under no circumstances give in should you.","Under no circumstances should you give in.","Under no circumstances did you give in."],ans:2},
+      {q:"NOT UNTIL + inversion : 'He did not understand until he read it twice.' →",opts:["Not until he read it twice he understood.","Not until he read it twice did he understand.","Not until he did read it twice did he understand.","Not until did he read it twice did he understand."],ans:1},
+    ],
+    appli: [
+      {fr:"I have never witnessed such injustice. [NEVER]",hint:"NEVER + have + I + witnessed",ans:"Never have I witnessed such injustice.",accept:["never have i"]},
+      {fr:"She rarely makes such a serious mistake. [RARELY]",hint:"RARELY + does + she + make",ans:"Rarely does she make such a serious mistake.",accept:["rarely does she"]},
+      {fr:"He had hardly finished speaking when the crowd erupted. [HARDLY…WHEN]",hint:"Hardly + had + he + finished…when",ans:"Hardly had he finished speaking when the crowd erupted.",accept:["hardly had he"]},
+      {fr:"She had no sooner announced her decision than the media erupted. [NO SOONER…THAN]",hint:"No sooner + had + she + announced…than",ans:"No sooner had she announced her decision than the media erupted.",accept:["no sooner had she"]},
+      {fr:"Not only has inequality increased, but social mobility has also declined. [NOT ONLY…BUT ALSO]",hint:"Structure déjà en inversion — vérifier BUT ALSO (ordre normal)",ans:"Not only has inequality increased, but social mobility has also declined.",accept:["not only has inequality"]},
+      {fr:"We should under no circumstances ignore these warning signs. [UNDER NO CIRCUMSTANCES]",hint:"Under no circumstances + should + we + ignore",ans:"Under no circumstances should we ignore these warning signs.",accept:["under no circumstances should"]},
+      {fr:"They at no time considered the human cost. [AT NO TIME]",hint:"At no time + did + they + consider",ans:"At no time did they consider the human cost.",accept:["at no time did"]},
+      {fr:"She little knew that her words would spark a revolution. [LITTLE DID]",hint:"Little + did + she + know",ans:"Little did she know that her words would spark a revolution.",accept:["little did she know"]},
+    ]
+  },
+  autres: {
+    formation: [
+      {q:"Conditionnelle sans IF (Type 3) : 'If they had acted sooner…' →",opts:["Have they acted sooner…","Had they acted sooner…","Were they acted sooner…","Did they act sooner…"],ans:1},
+      {q:"Conditionnelle sans IF (Type 2) : 'If she were more experienced…' →",opts:["Had she been more experienced…","Should she be more experienced…","Were she more experienced…","Was she more experienced…"],ans:2},
+      {q:"SHOULD conditionnel : 'If you should need assistance…' →",opts:["Had you need assistance…","Were you to need assistance…","Should you need assistance…","Did you need assistance…"],ans:2},
+      {q:"SO + adj + THAT : 'The crisis was so severe that…' →",opts:["So severe was the crisis that…","So severe the crisis was that…","So was severe the crisis that…","So the crisis was severe that…"],ans:0},
+      {q:"SUCH + nom + THAT : 'There was such chaos that…' →",opts:["Such chaos there was that…","Such the chaos was that…","Such was the chaos that…","Such chaos was there that…"],ans:2},
+      {q:"Laquelle est une inversion correcte de conditionnelle sans IF ?",opts:["If had the government invested earlier…","Have the government invested earlier…","Had the government invested earlier…","Were the government invested earlier…"],ans:2},
+      {q:"Laquelle est INCORRECTE ?",opts:["Never have I seen such courage.","Rarely does she show emotion.","Little knew she what awaited her.","Had they known, they would have acted."],ans:2},
+      {q:"L'inversion dans 'Here comes the bride.' se fait :",opts:["Avec DO","Avec un auxiliaire quelconque","Sans auxiliaire — verbe de mouvement + lieu","Avec HAVE"],ans:2},
+    ]
+  },
+  prat: {
+    appli: [
+      {fr:"I have never encountered such resistance in my career. [NEVER]",hint:"Never + have + I + encountered",ans:"Never have I encountered such resistance in my career.",accept:["never have i encountered"]},
+      {fr:"She had hardly realised the scale of the problem when the press arrived. [HARDLY…WHEN]",hint:"Hardly + had + she + realised…when",ans:"Hardly had she realised the scale of the problem when the press arrived.",accept:["hardly had she realised"]},
+      {fr:"If the government had adopted this policy earlier, the outcome would have been different. [HAD → sans IF]",hint:"Had + the government + adopted…",ans:"Had the government adopted this policy earlier, the outcome would have been different.",accept:["had the government adopted"]},
+      {fr:"The consequences were so devastating that the entire country was shaken. [SO…THAT]",hint:"So + devastating + were + the consequences + that",ans:"So devastating were the consequences that the entire country was shaken.",accept:["so devastating were"]},
+      {fr:"Not only has social inequality widened, but educational opportunities have also declined. [NOT ONLY…BUT ALSO]",hint:"Vérifier la structure des deux propositions",ans:"Not only has social inequality widened, but educational opportunities have also declined.",accept:["not only has social"]},
+      {fr:"You should under no circumstances underestimate the power of public opinion. [UNDER NO CIRCUMSTANCES]",hint:"Under no circumstances + should + you",ans:"Under no circumstances should you underestimate the power of public opinion.",accept:["under no circumstances should you"]},
+      {fr:"If you should require further information, do not hesitate to contact us. [SHOULD → sans IF]",hint:"Should + you + require…",ans:"Should you require further information, do not hesitate to contact us.",accept:["should you require"]},
+      {fr:"There was such determination among the protesters that the authorities had to listen. [SUCH…THAT]",hint:"Such + was + the determination…that",ans:"Such was the determination among the protesters that the authorities had to listen.",accept:["such was the determination"]},
+    ],
+    theme: [
+      {fr:"Jamais on n'a vu une telle crise économique dans ce pays.",ans:"Never has such an economic crisis been witnessed in this country. / Never have we seen such an economic crisis in this country."},
+      {fr:"C'est à peine si le gouvernement avait pris conscience du problème lorsque la situation s'est aggravée.",ans:"Hardly had the government become aware of the problem when the situation worsened."},
+      {fr:"Non seulement la réforme a échoué, mais elle a également aggravé les inégalités.",ans:"Not only did the reform fail, but it also worsened inequalities."},
+      {fr:"Si ces mesures avaient été prises plus tôt, les conséquences auraient été moins graves.",ans:"Had these measures been taken sooner, the consequences would have been less severe."},
+      {fr:"En aucune circonstance nous ne devons abandonner nos valeurs démocratiques.",ans:"Under no circumstances should we abandon our democratic values."},
+      {fr:"Si vous avez besoin de plus amples informations, n'hésitez pas à nous contacter.",ans:"Should you need further information, do not hesitate to contact us."},
+      {fr:"La situation était si préoccupante que personne n'osait prendre la parole.",ans:"So alarming was the situation that nobody dared speak up."},
+      {fr:"Elle ignorait que sa décision allait changer le cours de l'histoire.",ans:"Little did she know that her decision would change the course of history."},
+    ]
+  }
+};
+
+function showMod(mod,triggerEl){
+  document.querySelectorAll('.module-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.module-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  document.getElementById('mod-'+mod).classList.add('active');
+  if(triggerEl){
+    if(triggerEl.classList.contains('module-tab')) triggerEl.classList.add('active');
+    else{const idx=['principe','negatifs','autres','pratique'].indexOf(mod);document.querySelectorAll('.module-tab')[idx].classList.add('active');triggerEl.classList.add('active')}
+  }
+  return false;
+}
+
+function renderFormation(mod){
+  const c=document.getElementById('ex-'+mod+'-formation');
+  if(!c||c.dataset.rendered) return; c.dataset.rendered='1';
+  c.innerHTML=DATA[mod].formation.map((item,i)=>`
+    <div class="quiz-item"><div class="q-num">Question ${i+1}</div><div class="q-text">${item.q}</div>
+    <div class="mcq-options">${item.opts.map((o,j)=>`<label class="mcq-opt" data-q="${i}" data-opt="${j}" onclick="selectMcq(this)"><span>${o}</span></label>`).join('')}</div>
+    <div class="feedback" id="fb-${mod}-formation-${i}"></div></div>`).join('');
+}
+
+function renderAppli(mod){
+  const c=document.getElementById('ex-'+mod+'-appli');
+  if(!c||c.dataset.rendered) return; c.dataset.rendered='1';
+  const key=mod==='prat'?'prat':'negatifs';
+  c.innerHTML=DATA[key].appli.map((item,i)=>`
+    <div class="quiz-item"><div class="q-num">Phrase ${i+1}</div>
+    <div class="q-text">${item.fr}</div>
+    <div class="q-hint">💭 ${item.hint}</div>
+    <input class="blank-input" id="appli-${mod}-${i}" placeholder="ta phrase avec inversion…" autocomplete="off" spellcheck="false" style="min-width:320px">
+    <div class="feedback" id="fb-${mod}-appli-${i}"></div></div>`).join('');
+}
+
+function renderTheme(mod){
+  const c=document.getElementById('ex-'+mod+'-theme');
+  if(!c||c.dataset.rendered) return; c.dataset.rendered='1';
+  c.innerHTML=DATA[mod].theme.map((item,i)=>`
+    <div class="quiz-item"><div class="q-num">Phrase ${i+1}</div>
+    <div class="q-text" style="font-style:italic;color:var(--ink2)">${item.fr}</div>
+    <textarea class="theme-input" id="theme-${mod}-${i}" placeholder="Ta traduction avec inversion stylistique…" rows="2"></textarea>
+    <div class="feedback" id="fb-${mod}-theme-${i}"></div></div>`).join('');
+}
+
+function selectMcq(el){
+  document.querySelectorAll(`[data-q="${el.dataset.q}"]`).forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function checkFormation(mod){
+  const items=DATA[mod].formation; let correct=0;
+  items.forEach((item,i)=>{
+    const opts=document.querySelectorAll(`[data-q="${i}"]`);
+    const fb=document.getElementById('fb-'+mod+'-formation-'+i);
+    let chosen=null; opts.forEach(o=>{if(o.classList.contains('selected')) chosen=parseInt(o.dataset.opt)});
+    opts.forEach(o=>o.classList.remove('correct','incorrect'));
+    if(chosen===null){fb.className='feedback show ko';fb.innerHTML='Sélectionne une réponse.';return}
+    if(chosen===item.ans){opts[chosen].classList.add('correct');fb.className='feedback show ok';fb.innerHTML='✓ Correct !';correct++}
+    else{opts[chosen].classList.add('incorrect');opts[item.ans].classList.add('correct');fb.className='feedback show ko';fb.innerHTML=`✗ Réponse correcte : <span class="al">${item.opts[item.ans]}</span>`}
+  });
+  showScore('score-'+mod+'-formation',correct,items.length); updateProgress();
+}
+
+function checkAppli(mod){
+  const key=mod==='prat'?'prat':'negatifs';
+  const items=DATA[key].appli; let correct=0;
+  items.forEach((item,i)=>{
+    const input=document.getElementById('appli-'+mod+'-'+i);
+    const fb=document.getElementById('fb-'+mod+'-appli-'+i);
+    const val=input.value.trim().toLowerCase().replace(/['']/g,"'");
+    const ok=item.accept.some(a=>val.includes(a.toLowerCase().replace(/['']/g,"'")));
+    if(ok){input.className='blank-input correct';fb.className='feedback show ok';fb.innerHTML='✓ Correct !';correct++}
+    else{input.className='blank-input incorrect';fb.className='feedback show ko';fb.innerHTML=`✗ Réponse attendue : <span class="al">${item.ans}</span>`}
+  });
+  showScore('score-'+mod+'-appli',correct,items.length); updateProgress();
+}
+
+function revealTheme(mod){
+  DATA[mod].theme.forEach((item,i)=>{
+    document.getElementById('fb-'+mod+'-theme-'+i).className='feedback show ok';
+    document.getElementById('fb-'+mod+'-theme-'+i).innerHTML=`<span class="al">Correction :</span> ${item.ans}`;
+  });
+}
+
+function resetFormation(mod){const c=document.getElementById('ex-'+mod+'-formation');c.dataset.rendered='';renderFormation(mod);document.getElementById('score-'+mod+'-formation').className='score-block'}
+function resetAppli(mod){const c=document.getElementById('ex-'+mod+'-appli');c.dataset.rendered='';renderAppli(mod);document.getElementById('score-'+mod+'-appli').className='score-block'}
+function resetTheme(mod){const c=document.getElementById('ex-'+mod+'-theme');c.dataset.rendered='';renderTheme(mod)}
+
+function showScore(id,correct,total){
+  const el=document.getElementById(id);
+  const pct=Math.round(correct/total*100);
+  const msg=pct>=80?'🎉 Excellent ! Continue comme ça.':pct>=60?'👍 Pas mal ! Revois les erreurs.':'💪 Relis le cours et recommence.';
+  el.className='score-block show';
+  el.innerHTML=`<div class="score-number">${correct}/${total}</div><div class="score-label">${pct}% de bonnes réponses</div><div class="score-msg">${msg}</div>`;
+}
+
+function updateProgress(){
+  const ok=document.querySelectorAll('.feedback.ok').length;
+  const total=8+8+8+8+8+8;
+  const pct=Math.min(100,Math.round(ok/total*100));
+  document.getElementById('globalProgress').style.width=pct+'%';
+  document.getElementById('progressLabel').textContent=pct+'%';
+}
+
+window.onload=function(){
+  ['principe','negatifs','autres'].forEach(m=>renderFormation(m));
+  renderAppli('negatifs'); renderAppli('prat'); renderTheme('prat');
+};
+</script>
+</body>
+</html>
